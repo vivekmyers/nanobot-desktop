@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Nanobot Desktop</title>
+<link rel="stylesheet" href="launcher.css">
+<script src="launcher.js" defer></script>
+</head>
+<body>
+<main>
+<p class="eyebrow">UNOFFICIAL MACOS PREVIEW</p>
+<h1>Nanobot Desktop</h1>
+<p>Start a new local workspace or connect to a Nanobot gateway you already run.</p>
+<section>
+<h2>Run locally</h2>
+<p>Start the bundled Nanobot gateway. It uses its own workspace and settings, separate from any existing installation.</p>
+<button id="local">Launch bundled gateway</button>
+</section>
+<section>
+<h2>Connect to a gateway</h2>
+<form id="connect">
+<label for="url">Gateway WebUI or login URL</label>
+<input id="url" type="url" placeholder="https://nanobot.example.com" autocomplete="off" spellcheck="false" required>
+<button>Connect</button>
+</form>
+</section>
+<p role="status" id="status"></p>
+</main>
+</body>
+</html>

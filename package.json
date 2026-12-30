@@ -1,0 +1,10 @@
+{
+  "name": "nanobot-desktop",
+  "productName": "Nanobot Desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial desktop wrapper for the Nanobot WebUI",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "test": "node --test", "package:mac": "bash scripts/package-mac.sh" },
+  "devDependencies": { "electron": "45.8.3" }
+}
