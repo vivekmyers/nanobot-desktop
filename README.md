@@ -1,16 +1,23 @@
 # Nanobot Desktop
 
-An unofficial macOS wrapper for the [HKUDS/nanobot](https://github.com/HKUDS/nanobot) WebUI. The v0.1 preview targets Apple Silicon and bundles Nanobot v0.5.1 and Python; you do not need a separate Nanobot or Python installation to launch it.
+Run [Nanobot](https://github.com/HKUDS/nanobot) on your Mac, or connect to a gateway you already use. This is an unofficial preview for Apple Silicon Macs. It comes with Nanobot 0.5.1 and Python, so you don’t have to install either separately.
 
-- **Launch bundled gateway** starts Nanobot on loopback in an app-specific home, without touching `~/.nanobot`. On first launch, choose a provider and model in **Settings → Models**. The app keeps the local gateway available while it is open and releases it when it quits. Local config, workspace and logs are under `~/Library/Application Support/Nanobot Desktop/gateway`.
-- **Connect to a gateway** opens the WebUI of an existing gateway, without launching or stopping it. Paste the full HTTPS WebUI or login URL, including any login fragment; HTTP is accepted only on loopback. Treat login URLs like passwords. The wrapper does not save the pasted URL in its own settings, but WebUI session state can persist in the browser profile.
-- **File → Gateway Chooser** (⌘⇧G) switches modes; **File → New Session** (⌘N) invokes the WebUI’s new-topic shortcut.
+## Install
 
-This is not an upstream Nanobot release. Cross-origin sign-in redirects, browser permissions and provider integrations have not all been tested in this preview. If a gateway uses a sign-in flow that does not work here, use its WebUI in your browser instead.
+Download the ZIP from the [v0.1.0 preview](https://github.com/vivekmyers/nanobot-desktop/releases/tag/v0.1.0). Unzip it and move **Nanobot Desktop.app** to Applications.
 
-## Build and test
+The v0.1.0 download is ad-hoc signed, not signed with an Apple Developer ID or notarized. macOS may block it from opening.
 
-On an Apple Silicon Mac with Node.js 22.12+ and [uv](https://docs.astral.sh/uv/):
+## Choose a gateway
+
+- **Launch bundled gateway** if you want to run Nanobot on this Mac. On your first run, choose a provider and model in **Settings → Models**. The gateway accepts only local connections and stops when you quit. Your settings, workspace, and logs live in `~/Library/Application Support/Nanobot Desktop/gateway`. Your existing `~/.nanobot` setup stays untouched.
+- **Connect to a gateway** if you already have one running. Paste its full WebUI or sign-in URL, including anything after `#`. Use HTTPS for remote gateways; plain HTTP only works for loopback addresses such as `127.0.0.1`. Treat sign-in links like passwords. The launcher doesn’t save the pasted link, but the WebUI can keep you signed in. Quitting the app won’t stop that gateway.
+
+Use **File → Gateway Chooser** (⌘⇧G) to switch gateways or **File → New Session** (⌘N) to start a new conversation. Some sign-in flows, browser permissions, and provider integrations haven’t been tested in the desktop app. If sign-in doesn’t work, open the gateway’s WebUI in your browser.
+
+## Build from source
+
+You’ll need an Apple Silicon Mac, Node.js 22.12 or newer, and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 npm ci
@@ -19,6 +26,6 @@ npm run package:mac
 node scripts/smoke-mac.cjs dist/nanobot-desktop-0.1.0-macos-arm64.zip
 ```
 
-The ZIP and its SHA-256 checksum go in `dist/`. The build is ad-hoc signed, **not** Developer ID signed or notarized, so macOS may block opening a downloaded copy. This is a developer preview, not a notarized installer. For development, `bash scripts/bundle-gateway.sh` followed by `npm start` runs the same launcher from source.
+The build ad-hoc signs the app and puts the ZIP and its SHA-256 checksum in `dist/`. The smoke test opens the packaged app and checks both gateway modes. To run the launcher from source instead, run `bash scripts/bundle-gateway.sh`, then `npm start`.
 
-Electron/Chromium notices are in the app’s `Contents/Resources/notices`; Python and the gateway dependencies carry their upstream license files inside `Contents/Resources/gateway`.
+Electron and Chromium notices are in `Contents/Resources/notices` inside the app. Python and the bundled gateway dependencies include their upstream licenses in `Contents/Resources/gateway`.
